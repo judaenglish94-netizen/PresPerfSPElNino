@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Revisão Completa: Present Perfect vs. Simple Past — Padrão UNIT</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fredoka:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --space-dark: #050b14;
+      --space-blue: #0b192e;
+      --accent-blue: #0284c7;
+      --card-bg: rgba(13, 27, 42, 0.92);
+      --card-border: rgba(255, 255, 255, 0.85);
+      --text-main: #f8f9fa;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Nunito', sans-serif;
+    }
+
+    body {
+      background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+      min-height: 100vh;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Efeito de Estrelas no Fundo */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background:
+        radial-gradient(2px 2px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 40px 70px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 90px 40px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 160px 120px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 230px 190px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 300px 80px, #ffffff, rgba(0,0,0,0));
+      background-repeat: repeat;
+      background-size: 350px 350px;
+      opacity: 0.5;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Header com a Logo judalogo.png */
+    .brand-header {
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 4px;
+      margin-bottom: 12px;
+      flex-shrink: 0;
+    }
+
+    .custom-logo {
+      max-width: 168px;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 6px 15px rgba(0,0,0,0.7));
+      transition: transform 0.3s ease;
+      -webkit-mask-image: radial-gradient(ellipse at center, black 48%, transparent 74%);
+      mask-image: radial-gradient(ellipse at center, black 48%, transparent 74%);
+    }
+
+    .custom-logo:hover {
+      transform: scale(1.03);
+    }
+
+    /* Container Principal no padrão espacial */
+    .space-container {
+      width: 100%;
+      max-width: 820px;
+      background: var(--card-bg);
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+      border: 3px solid var(--card-border);
+      position: relative;
+      z-index: 1;
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      height: 80vh;
+      min-height: 520px;
+    }
+
+    /* Scrollbar personalizada */
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 8px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.6);
+      border-radius: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #0284c7;
+      border-radius: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #38bdf8;
+    }
+    .custom-scrollbar {
+      scrollbar-width: thin;
+      scrollbar-color: #0284c7 rgba(15, 23, 42, 0.6);
+    }
+
+    /* Drag & Drop */
+    .draggable-word {
+      cursor: grab;
+      transition: all 0.2s ease;
+      touch-action: manipulation;
+    }
+    .draggable-word:active {
+      cursor: grabbing;
+      transform: scale(0.96);
+    }
+    .drop-zone {
+      min-height: 44px;
+      transition: all 0.2s ease;
+    }
+    .drop-zone.drag-over {
+      border-color: #38bdf8;
+      background-color: rgba(2, 132, 199, 0.25);
+      transform: scale(1.01);
+    }
+
+    /* Word chips para Unscramble */
+    .word-chip {
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+    .word-chip:active {
+      transform: scale(0.95);
+    }
+  </style>
+</head>
+<body class="select-none">
+
+  <!-- Cabeçalho com Logo judalogo.png Centralizada -->
+  <header class="brand-header">
+    <img src="judalogo.png" alt="JM Logo" class="custom-logo" onerror="this.onerror=null; this.src='https://via.placeholder.com/160x160?text=JM+LOGO';">
+  </header>
+
+  <!-- Contentor Principal -->
+  <main class="space-container">
+
+    <!-- Barra Superior de Navegação -->
+    <div id="top-nav-bar" class="hidden bg-slate-900/90 border-b border-slate-700 p-2.5 sm:px-4 flex flex-col gap-2 shrink-0">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <button onclick="goToMenu()" class="bg-slate-800 hover:bg-slate-700 text-white border border-white/80 font-bold py-1.5 px-3 rounded-full text-xs transition flex items-center gap-1 shadow">
+          ← Explicação / Início
+        </button>
+        <div id="block-indicator" class="text-[11px] font-extrabold uppercase tracking-wider text-sky-300 bg-sky-950/80 border border-sky-500/50 px-3 py-1 rounded-full">
+          <!-- Bloco Atual -->
+        </div>
+        <button onclick="showResultsSummary()" class="bg-emerald-700 hover:bg-emerald-600 text-white border border-emerald-400/70 font-bold py-1.5 px-3 rounded-full text-xs transition shadow">
+          📊 Ver Resultado
+        </button>
+      </div>
+
+      <!-- Abas dos 5 Blocos -->
+      <div id="block-tabs" class="flex items-center gap-1.5 overflow-x-auto custom-scrollbar pb-1">
+        <!-- Gerado Dinamicamente -->
+      </div>
+
+      <!-- Navegador de Números de Questões do Bloco Atual -->
+      <div id="question-nav-menu" class="flex items-center gap-1 overflow-x-auto custom-scrollbar pb-0.5">
+        <!-- Gerado Dinamicamente -->
+      </div>
+    </div>
+
+    <!-- Área de Conteúdo Interno -->
+    <div id="app-content" class="p-4 sm:p-6 overflow-y-auto custom-scrollbar flex-1 min-h-0">
+      <!-- Tela Inicial (Explicação Detalhada) / Questões -->
+    </div>
+
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="text-center text-[11px] text-slate-400 mt-3 opacity-80 shrink-0 relative z-10">
+    <p>Revisão Completa: Present Perfect vs. Simple Past • Padrão UNIT</p>
+    <p class="text-[9px] text-slate-500 mt-0.5">Uso estritamente educacional.</p>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // TEXTO BASE PARA O BLOCO 4 (Reading Comprehension) E BLOCO 5 (Drag & Drop)
+    // =========================================================================
+    const baseTextHTML = `
+      <div class="space-y-3 text-justify">
+        <p>
+          Over the past decades, the El Niño phenomenon has dramatically altered rainfall patterns across northeastern Brazil, creating severe challenges for rural communities and regional ecosystems. When Pacific Ocean surface temperatures rise abnormally, atmospheric circulation shifts and blocks humid air masses from reaching the semiarid <em>Sertão</em>. As a result, meteorological agencies <strong class="text-amber-300 font-semibold">have recorded</strong> prolonged dry spells that have turned seasonal drought into a recurring socioeconomic crisis. Because local populations depend heavily on rain-fed agriculture, crop failures have repeatedly threatened food security and forced many families to rely on emergency water supplies. In fact, prolonged water <strong class="text-sky-300 font-extrabold underline decoration-sky-500/60">scarcity</strong> has already forced thousands of subsistence farmers to abandon their lands or seek temporary employment in urban centers.
+        </p>
+        <p>
+          Beyond agricultural losses, the environmental impacts of El Niño have placed immense pressure on water reservoirs and energy infrastructure across the Northeast. During intense events, major reservoirs—such as the Sobradinho Dam on the São Francisco River—experience <strong class="text-sky-300 font-extrabold underline decoration-sky-500/60">depletion</strong> levels that jeopardize both domestic consumption and hydroelectric generation. At the same time, higher average temperatures accelerate evaporation, which <strong class="text-sky-300 font-extrabold underline decoration-sky-500/60">aggravates</strong> soil degradation and accelerates desertification in vulnerable zones. Ecologists warn that fragile biomes like the <em>Caatinga</em> have struggled to maintain their <strong class="text-sky-300 font-extrabold underline decoration-sky-500/60">resilience</strong> when successive El Niño episodes prevent native vegetation from recovering between dry seasons.
+        </p>
+        <p>
+          Nevertheless, federal and state authorities have not remained passive in the face of these climatic extremes. In recent years, public initiatives have expanded cistern programs, desalination plants, and drought-resistant crop research to improve regional <strong class="text-sky-300 font-extrabold underline decoration-sky-500/60">adaptation</strong>. Although meteorological models cannot yet prevent El Niño from occurring, early-warning systems allow farmers to plan planting cycles more strategically before rainfall deficits become <strong class="text-sky-300 font-extrabold underline decoration-sky-500/60">severe</strong>. Ultimately, combining traditional local knowledge with modern climate science remains essential to <strong class="text-sky-300 font-extrabold underline decoration-sky-500/60">mitigate</strong> the long-term damage caused by recurring El Niño events in northeastern Brazil.
+        </p>
+      </div>
+    `;
+
+    // =========================================================================
+    // DEFINIÇÃO DOS 5 BLOCOS
+    // =========================================================================
+    const blocksMeta = [
+      { id: 0, short: 'Bloco 1: Unscramble (10)', title: 'Block 1 • Unscramble the Words', range: [0, 9] },
+      { id: 1, short: 'Bloco 2: Advérbios (20)', title: 'Block 2 • Adverbs (Just, Already, Still, Yet, Ever)', range: [10, 29] },
+      { id: 2, short: 'Bloco 3: PP vs SP (10)', title: 'Block 3 • Present Perfect vs. Simple Past', range: [30, 39] },
+      { id: 3, short: 'Bloco 4: Reading (5)', title: 'Block 4 • Reading Comprehension (UNIT Format)', range: [40, 44] },
+      { id: 4, short: 'Bloco 5: Vocab Match (7)', title: 'Block 5 • Vocabulary Matching (Drag & Drop)', range: [45, 45] }
+    ];
+
+    // =========================================================================
+    // BANCO COMPLETO DE QUESTÕES (46 ITENS: 10 + 20 + 10 + 5 + 1 DnD c/ 7)
+    // =========================================================================
+    const rawQuestionsData = [
+      // -----------------------------------------------------------------------
+      // BLOCO 1: UNSCRAMBLE THE WORDS (10 questões - nível intermediário, frases longas)
+      // -----------------------------------------------------------------------
+      {
+        id: 1, block: 0, type: 'unscramble',
+        category: 'Unscramble • Present Perfect (Affirmative)',
+        officialNumber: 'QUESTÃO 01',
+        words: ['The', 'research', 'team', 'has', 'already', 'published', 'three', 'comprehensive', 'reports', 'on', 'climate', 'change', 'this', 'year.'],
+        explanationBody: 'A ordem correta segue a estrutura afirmativa do <strong>Present Perfect</strong> com o advérbio <strong>already</strong> entre o auxiliar (<em>has</em>) e o particípio passado (<em>published</em>):<br><br><strong class="text-emerald-300">The research team has already published three comprehensive reports on climate change this year.</strong><br><br>A expressão <em>this year</em> indica um período de tempo ainda inacabado, o que justifica perfeitamente o uso do Present Perfect.'
+      },
+      {
+        id: 2, block: 0, type: 'unscramble',
+        category: 'Unscramble • Present Perfect (Negative + Yet)',
+        officialNumber: 'QUESTÃO 02',
+        words: ['Local', 'authorities', 'have', 'not', 'finished', 'building', 'the', 'new', 'water', 'pipeline', 'for', 'the', 'rural', 'communities', 'yet.'],
+        explanationBody: 'Na forma negativa do <strong>Present Perfect</strong>, usamos <em>have not + past participle</em> e posicionamos <strong>yet</strong> no final da oração:<br><br><strong class="text-emerald-300">Local authorities have not finished building the new water pipeline for the rural communities yet.</strong><br><br><em>Yet</em> enfatiza que a ação ainda não foi concluída até o momento presente, mas é esperada.'
+      },
+      {
+        id: 3, block: 0, type: 'unscramble',
+        category: 'Unscramble • Present Perfect (Interrogative + Ever)',
+        officialNumber: 'QUESTÃO 03',
+        words: ['Have', 'you', 'ever', 'experienced', 'a', 'prolonged', 'drought', 'while', 'visiting', 'the', 'northeastern', 'region', 'of', 'Brazil?'],
+        explanationBody: 'Em perguntas sobre experiências de vida com o <strong>Present Perfect</strong>, invertemos o auxiliar (<em>Have</em>) com o sujeito (<em>you</em>) e colocamos <strong>ever</strong> antes do particípio passado:<br><br><strong class="text-emerald-300">Have you ever experienced a prolonged drought while visiting the northeastern region of Brazil?</strong>'
+      },
+      {
+        id: 4, block: 0, type: 'unscramble',
+        category: 'Unscramble • Present Perfect (Negative + Still)',
+        officialNumber: 'QUESTÃO 04',
+        words: ['The', 'medical', 'students', 'still', 'have', 'not', 'received', 'the', 'final', 'results', 'from', 'the', 'international', 'conference.'],
+        explanationBody: 'Com <strong>still</strong> em frases negativas no <strong>Present Perfect</strong>, ele vem imediatamente antes do auxiliar negativo (<em>have not</em>):<br><br><strong class="text-emerald-300">The medical students still have not received the final results from the international conference.</strong><br><br><em>Still</em> transmite frustração ou expectativa de algo que continua sem acontecer.'
+      },
+      {
+        id: 5, block: 0, type: 'unscramble',
+        category: 'Unscramble • Present Perfect (Affirmative + Just)',
+        officialNumber: 'QUESTÃO 05',
+        words: ['The', 'meteorological', 'agency', 'has', 'just', 'released', 'an', 'urgent', 'warning', 'about', 'rising', 'temperatures', 'this', 'summer.'],
+        explanationBody: 'O advérbio <strong>just</strong> indica uma ação recém-concluída e fica entre o auxiliar (<em>has</em>) e o particípio passado (<em>released</em>):<br><br><strong class="text-emerald-300">The meteorological agency has just released an urgent warning about rising temperatures this summer.</strong>'
+      },
+      {
+        id: 6, block: 0, type: 'unscramble',
+        category: 'Unscramble • Simple Past (Finished Time)',
+        officialNumber: 'QUESTÃO 06',
+        words: ['Last', 'month,', 'several', 'engineers', 'traveled', 'to', 'the', 'countryside', 'to', 'install', 'modern', 'desalination', 'equipment', 'there.'],
+        explanationBody: 'Como a frase traz uma expressão de tempo passado encerrado (<em>Last month</em>), usamos o <strong>Simple Past</strong> (<em>traveled</em>):<br><br><strong class="text-emerald-300">Last month, several engineers traveled to the countryside to install modern desalination equipment there.</strong>'
+      },
+      {
+        id: 7, block: 0, type: 'unscramble',
+        category: 'Unscramble • Present Perfect (Since)',
+        officialNumber: 'QUESTÃO 07',
+        words: ['Since', 'the', 'program', 'started,', 'local', 'families', 'have', 'learned', 'how', 'to', 'store', 'rainwater', 'more', 'efficiently.'],
+        explanationBody: 'Quando a oração principal indica um resultado contínuo desde um ponto de início no passado (introduzido por <em>Since + Simple Past</em>), usamos o <strong>Present Perfect</strong>:<br><br><strong class="text-emerald-300">Since the program started, local families have learned how to store rainwater more efficiently.</strong>'
+      },
+      {
+        id: 8, block: 0, type: 'unscramble',
+        category: 'Unscramble • Present Perfect (For + Duration)',
+        officialNumber: 'QUESTÃO 08',
+        words: ['Our', 'university', 'has', 'collaborated', 'with', 'international', 'environmental', 'organizations', 'for', 'more', 'than', 'ten', 'years.'],
+        explanationBody: 'A preposição <strong>for</strong> introduz um período de duração (<em>more than ten years</em>) que começou no passado e continua até hoje, exigindo o <strong>Present Perfect</strong>:<br><br><strong class="text-emerald-300">Our university has collaborated with international environmental organizations for more than ten years.</strong>'
+      },
+      {
+        id: 9, block: 0, type: 'unscramble',
+        category: 'Unscramble • Simple Past (Specific Year)',
+        officialNumber: 'QUESTÃO 09',
+        words: ['In', '2022,', 'a', 'severe', 'drought', 'destroyed', 'nearly', 'half', 'of', 'the', 'regional', 'agricultural', 'production', 'in', 'weeks.'],
+        explanationBody: 'A data específica e concluída (<em>In 2022</em>) obriga o uso do <strong>Simple Past</strong> (<em>destroyed</em>), nunca o Present Perfect:<br><br><strong class="text-emerald-300">In 2022, a severe drought destroyed nearly half of the regional agricultural production in weeks.</strong>'
+      },
+      {
+        id: 10, block: 0, type: 'unscramble',
+        category: 'Unscramble • Present Perfect (Interrogative + Yet)',
+        officialNumber: 'QUESTÃO 10',
+        words: ['Have', 'the', 'hospital', 'administrators', 'approved', 'the', 'new', 'budget', 'for', 'emergency', 'medical', 'supplies', 'yet?'],
+        explanationBody: 'Em perguntas sobre algo esperado até o momento presente, usamos a estrutura <em>Have + sujeito + particípio + ... + yet?</em>:<br><br><strong class="text-emerald-300">Have the hospital administrators approved the new budget for emergency medical supplies yet?</strong>'
+      },
+
+      // -----------------------------------------------------------------------
+      // BLOCO 2: ADVÉRBIOS — JUST, ALREADY, STILL, YET, EVER (20 questões, 5 alternativas)
+      // -----------------------------------------------------------------------
+      {
+        id: 11, block: 1, type: 'mcq', category: 'Adverbs • Just / Already / Still / Yet / Ever', officialNumber: 'QUESTÃO 11',
+        prompt: 'Complete the sentence with the most appropriate adverb:\n"Don\'t worry about calling Dr. Silva. I have ________ spoken to him two minutes ago."',
+        options: ['just', 'yet', 'still', 'ever', 'since'],
+        correctIndex: 0,
+        explanationBody: 'O advérbio <strong>just</strong> é usado no Present Perfect para indicar uma ação que acabou de acontecer há poucos instantes ("two minutes ago").'
+      },
+      {
+        id: 12, block: 1, type: 'mcq', category: 'Adverbs • Just / Already / Still / Yet / Ever', officialNumber: 'QUESTÃO 12',
+        prompt: 'Complete the sentence with the most appropriate adverb:\n"Have the students handed in their final research papers ________?"',
+        options: ['yet', 'already', 'just', 'still', 'ever'],
+        correctIndex: 0,
+        explanationBody: 'Em frases interrogativas, <strong>yet</strong> posiciona-se no final da oração com o sentido de "já", perguntando se algo esperado foi concluído.'
+      },
+      {
+        id: 13, block: 1, type: 'mcq', category: 'Adverbs • Just / Already / Still / Yet / Ever', officialNumber: 'QUESTÃO 13',
+        prompt: 'Complete the sentence with the most appropriate adverb:\n"Maria ________ hasn\'t replied to the email we sent her last Monday."',
+        options: ['still', 'yet', 'already', 'just', 'ever'],
+        correctIndex: 0,
+        explanationBody: 'Em frases negativas, <strong>still</strong> vai antes do auxiliar negativo (<em>hasn\'t</em>) e enfatiza que a situação continua inalterada ("ainda não").'
+      },
+      {
+        id: 14, block: 1, type: 'mcq', category: 'Adverbs • Just / Already / Still / Yet / Ever', officialNumber: 'QUESTÃO 14',
+        prompt: 'Complete the sentence with the most appropriate adverb:\n"You don\'t need to buy coffee; I have ________ made a fresh pot."',
+        options: ['already', 'yet', 'still', 'ever', 'ago'],
+        correctIndex: 0,
+        explanationBody: '<strong>Already</strong> é usado em frases afirmativas entre <em>have/has</em> e o particípio para indicar que a ação foi realizada antes do esperado ("já").'
+      },
+      {
+        id: 15, block: 1, type: 'mcq', category: 'Adverbs • Just / Already / Still / Yet / Ever', officialNumber: 'QUESTÃO 15',
+        prompt: 'Complete the sentence with the most appropriate adverb:\n"Has your brother ________ visited the semiarid region of Sergipe?"',
+        options: ['ever', 'yet', 'still', 'already', 'just'],
+        correctIndex: 0,
+        explanationBody: '<strong>Ever</strong> é utilizado em perguntas no Present Perfect para perguntar sobre experiências de vida ("alguma vez na vida").'
+      },
+      {
+        id: 16, block: 1, type: 'mcq', category: 'Adverbs • Just / Already / Still / Yet / Ever', officialNumber: 'QUESTÃO 16',
+        prompt: 'Complete the sentence with the most appropriate adverb:\n"The flight from Recife to Aracaju has ________ landed; look at the arrival board!"',
+        options: ['just', 'yet', 'ever', 'still', 'for'],
+        correctIndex: 0,
+        explanationBody: '<strong>Just</strong> expressa uma ação muito recente (acabou de pousar), reforçada pela exclamação "look at the arrival board!".'
+      },
+      {
+        id: 17, block: 1, type: 'mcq', category: 'Adverbs • Just / Already / Still / Yet / Ever', officialNumber: 'QUESTÃO 17',
+        prompt: 'Complete the sentence with the most appropriate adverb:\n"Unfortunately, the committee has not approved the environmental proposal ________."',
+        options: ['yet', 'already', 'just', 'still', 'ever'],
+        correctIndex: 0,
+        explanationBody: 'Em frases negativas, <strong>yet</strong> aparece ao final da frase com o sentido de "ainda" (<em>has not approved ... yet</em>).'
+      },
+      {
+        id: 18, block: 1, type: 'mcq', category: 'Adverbs • Just / Already / Still / Yet / Ever', officialNumber: 'QUESTÃO 18',
+        prompt: 'Complete the sentence with the most appropriate adverb:\n"We expected the drought to end in April, but it ________ hasn\'t rained."',
+        options: ['still', 'yet', 'already', 'ever', 'just'],
+        correctIndex: 0,
+        explanationBody: '<strong>Still</strong> antes de <em>hasn\'t</em> enfatiza persistência e expectativa frustrada ("continua sem chover / ainda não choveu").'
+      },
+      {
+        id: 19, block: 1, type: 'mcq', category: 'Adverbs • Just / Already / Still / Yet / Ever', officialNumber: 'QUESTÃO 19',
+        prompt: 'Complete the sentence with the most appropriate adverb:\n"Is that the most interesting documentary you have ________ watched?"',
+        options: ['ever', 'yet', 'still', 'just', 'already'],
+        correctIndex: 0,
+        explanationBody: 'Após superlativos (<em>the most interesting</em>), usamos <strong>ever</strong> no Present Perfect para reforçar "de toda a sua vida / que você já assistiu".'
+      },
+      {
+        id: 20, block: 1, type: 'mcq', category: 'Adverbs • Just / Already / Still / Yet / Ever', officialNumber: 'QUESTÃO 20',
+        prompt: 'Complete the sentence with the most appropriate adverb:\n"By noon, the volunteers had ________ distributed all the emergency food kits."',
+        options: ['already', 'yet', 'still', 'ever', 'just'],
+        correctIndex: 0,
+        explanationBody: '<strong>Already</strong> mostra que a ação foi concluída antes daquele momento de referência ("já haviam distribuído").'
+      },
+      {
+        id: 21, block: 1, type: 'mcq', category: 'Adverbs • Just / Already / Still / Yet / Ever', officialNumber: 'QUESTÃO 21',
+        prompt: 'Complete the sentence with the most appropriate adverb:\n"I\'m starving! Have you ordered dinner ________?"',
+        options: ['yet', 'still', 'just', 'ever', 'already'],
+        correctIndex: 0,
+        explanationBody: 'No final de perguntas sobre algo que se espera ter acontecido, usamos <strong>yet</strong> ("já pediu o jantar?").'
+      },
+      {
+        id: 22, block: 1, type: 'mcq', category: 'Adverbs • Just / Already / Still / Yet / Ever', officialNumber: 'QUESTÃO 22',
+        prompt: 'Complete the sentence with the most appropriate adverb:\n"She has ________ moved into her new apartment, so there are still boxes everywhere."',
+        options: ['just', 'yet', 'ever', 'still', 'already'],
+        correctIndex: 0,
+        explanationBody: 'O contexto "there are still boxes everywhere" (ainda há caixas por toda parte) confirma que ela <strong>acabou de</strong> se mudar (<strong>just</strong>).'
+      },
+      {
+        id: 23, block: 1, type: 'mcq', category: 'Adverbs • Just / Already / Still / Yet / Ever', officialNumber: 'QUESTÃO 23',
+        prompt: 'Complete the sentence with the most appropriate adverb:\n"The new hospital wing ________ hasn\'t been opened to the public despite the promises."',
+        options: ['still', 'yet', 'already', 'just', 'ever'],
+        correctIndex: 0,
+        explanationBody: 'A posição antes do auxiliar negativo (<em>hasn\'t</em>) e o tom de atraso/frustração exigem <strong>still</strong>.'
+      },
+      {
+        id: 24, block: 1, type: 'mcq', category: 'Adverbs • Just / Already / Still / Yet / Ever', officialNumber: 'QUESTÃO 24',
+        prompt: 'Complete the sentence with the most appropriate adverb:\n"Thanks for the invitation, but I have ________ seen that movie twice this week."',
+        options: ['already', 'yet', 'still', 'ever', 'just'],
+        correctIndex: 0,
+        explanationBody: '<strong>Already</strong> em frases afirmativas destaca que a pessoa já assistiu ao filme antes daquele momento.'
+      },
+      {
+        id: 25, block: 1, type: 'mcq', category: 'Adverbs • Just / Already / Still / Yet / Ever', officialNumber: 'QUESTÃO 25',
+        prompt: 'Complete the sentence with the most appropriate adverb:\n"Have you ________ wondered how El Niño influences rainfall in Brazil?"',
+        options: ['ever', 'yet', 'still', 'already', 'just'],
+        correctIndex: 0,
+        explanationBody: 'Pergunta sobre experiência ou pensamento em algum momento da vida: usamos <strong>ever</strong> ("você já se perguntou alguma vez...").'
+      },
+      {
+        id: 26, block: 1, type: 'mcq', category: 'Adverbs • Just / Already / Still / Yet / Ever', officialNumber: 'QUESTÃO 26',
+        prompt: 'Complete the sentence with the most appropriate adverb:\n"The professor hasn\'t graded our midterm exams ________."',
+        options: ['yet', 'already', 'still', 'just', 'ever'],
+        correctIndex: 0,
+        explanationBody: 'Em frases negativas, <strong>yet</strong> posiciona-se no final para indicar uma ação que ainda não ocorreu.'
+      },
+      {
+        id: 27, block: 1, type: 'mcq', category: 'Adverbs • Just / Already / Still / Yet / Ever', officialNumber: 'QUESTÃO 27',
+        prompt: 'Complete the sentence with the most appropriate adverb:\n"Hold on! I\'ve ________ realized I left my keys inside the laboratory."',
+        options: ['just', 'yet', 'ever', 'still', 'since'],
+        correctIndex: 0,
+        explanationBody: '<strong>Just</strong> indica uma descoberta ou ação que aconteceu exatamente neste instante ("acabei de perceber").'
+      },
+      {
+        id: 28, block: 1, type: 'mcq', category: 'Adverbs • Just / Already / Still / Yet / Ever', officialNumber: 'QUESTÃO 28',
+        prompt: 'Complete the sentence with the most appropriate adverb:\n"It\'s almost midnight, and my sister ________ hasn\'t finished writing her essay."',
+        options: ['still', 'yet', 'already', 'just', 'ever'],
+        correctIndex: 0,
+        explanationBody: '<strong>Still</strong> antes de <em>hasn\'t</em> reforça que já é quase meia-noite e ela continua sem terminar a redação.'
+      },
+      {
+        id: 29, block: 1, type: 'mcq', category: 'Adverbs • Just / Already / Still / Yet / Ever', officialNumber: 'QUESTÃO 29',
+        prompt: 'Complete the sentence with the most appropriate adverb:\n"We don\'t need to review Chapter 3 because the teacher has ________ explained it thoroughly."',
+        options: ['already', 'yet', 'still', 'ever', 'ago'],
+        correctIndex: 0,
+        explanationBody: '<strong>Already</strong> indica que a explicação já ocorreu anteriormente, tornando desnecessária uma nova revisão.'
+      },
+      {
+        id: 30, block: 1, type: 'mcq', category: 'Adverbs • Just / Already / Still / Yet / Ever', officialNumber: 'QUESTÃO 30',
+        prompt: 'Complete the sentence with the most appropriate adverb:\n"Nothing ________ happens in this small town? No, actually, have you ________ been to the local festival?"',
+        options: ['ever', 'yet', 'still', 'already', 'just'],
+        correctIndex: 0,
+        explanationBody: 'Em ambos os contextos (pergunta de experiência de vida: <em>have you ever been</em>), o advérbio correto é <strong>ever</strong>.'
+      },
+
+      // -----------------------------------------------------------------------
+      // BLOCO 3: PRESENT PERFECT VS. SIMPLE PAST (10 questões, 5 alternativas)
+      // -----------------------------------------------------------------------
+      {
+        id: 31, block: 2, type: 'mcq', category: 'Present Perfect vs. Simple Past', officialNumber: 'QUESTÃO 31',
+        prompt: 'Choose the correct verb form to complete the sentence:\n"In 2019, our university ________ a new laboratory dedicated to climate research."',
+        options: ['opened', 'has opened', 'have opened', 'is opening', 'was opening'],
+        correctIndex: 0,
+        explanationBody: 'A data específica e concluída no passado (<em>In 2019</em>) exige o <strong>Simple Past</strong> (<em>opened</em>).'
+      },
+      {
+        id: 32, block: 2, type: 'mcq', category: 'Present Perfect vs. Simple Past', officialNumber: 'QUESTÃO 32',
+        prompt: 'Choose the correct verb form to complete the sentence:\n"Since 2020, scientists ________ significant changes in Pacific Ocean temperatures."',
+        options: ['have observed', 'observed', 'has observed', 'had observe', 'observe'],
+        correctIndex: 0,
+        explanationBody: 'A expressão <em>Since 2020</em> indica uma ação que começou no passado e continua até o presente, exigindo o <strong>Present Perfect</strong> (<em>have observed</em>).'
+      },
+      {
+        id: 33, block: 2, type: 'mcq', category: 'Present Perfect vs. Simple Past', officialNumber: 'QUESTÃO 33',
+        prompt: 'Choose the correct verb form to complete the sentence:\n"I ________ my wallet yesterday morning, so I had to block all my credit cards."',
+        options: ['lost', 'have lost', 'has lost', 'lose', 'am losing'],
+        correctIndex: 0,
+        explanationBody: '<em>Yesterday morning</em> é um tempo passado totalmente encerrado; portanto, usa-se o <strong>Simple Past</strong> (<em>lost</em>).'
+      },
+      {
+        id: 34, block: 2, type: 'mcq', category: 'Present Perfect vs. Simple Past', officialNumber: 'QUESTÃO 34',
+        prompt: 'Choose the correct verb form to complete the sentence:\n"Oh no! I ________ my keys! I can\'t open the front door right now."',
+        options: ['have lost', 'lost', 'has lost', 'am losing', 'was losing'],
+        correctIndex: 0,
+        explanationBody: 'Não há tempo passado definido, e a ação tem consequência direta no presente (<em>I can\'t open the door right now</em>), o que pede o <strong>Present Perfect</strong> (<em>have lost</em>).'
+      },
+      {
+        id: 35, block: 2, type: 'mcq', category: 'Present Perfect vs. Simple Past', officialNumber: 'QUESTÃO 35',
+        prompt: 'Choose the correct verb form to complete the sentence:\n"________ you ________ the latest article about El Niño in the Northeast yet?"',
+        options: ['Have / read', 'Did / read', 'Has / read', 'Are / reading', 'Do / read'],
+        correctIndex: 0,
+        explanationBody: 'A presença de <strong>yet</strong> na pergunta exige o <strong>Present Perfect</strong> (<em>Have you read...?</em>).'
+      },
+      {
+        id: 36, block: 2, type: 'mcq', category: 'Present Perfect vs. Simple Past', officialNumber: 'QUESTÃO 36',
+        prompt: 'Choose the correct verb form to complete the sentence:\n"When ________ the federal government ________ the cistern program in Bahia?"',
+        options: ['did / launch', 'has / launched', 'have / launched', 'is / launching', 'does / launch'],
+        correctIndex: 0,
+        explanationBody: 'Perguntas com <strong>When</strong> (Quando) que buscam uma data exata no passado sempre usam o <strong>Simple Past</strong> (<em>did ... launch</em>).'
+      },
+      {
+        id: 37, block: 2, type: 'mcq', category: 'Present Perfect vs. Simple Past', officialNumber: 'QUESTÃO 37',
+        prompt: 'Choose the correct verb form to complete the sentence:\n"She ________ in Salvador for five years, and she still loves living there."',
+        options: ['has lived', 'lived', 'have lived', 'is living', 'lives'],
+        correctIndex: 0,
+        explanationBody: 'Como ela continua morando em Salvador (<em>and she still loves living there</em>), usamos o <strong>Present Perfect</strong> (<em>has lived</em>) com <em>for five years</em>.'
+      },
+      {
+        id: 38, block: 2, type: 'mcq', category: 'Present Perfect vs. Simple Past', officialNumber: 'QUESTÃO 38',
+        prompt: 'Choose the correct verb form to complete the sentence:\n"My grandfather ________ in Recife for ten years before moving to Aracaju in 1995."',
+        options: ['lived', 'has lived', 'have lived', 'was living', 'lives'],
+        correctIndex: 0,
+        explanationBody: 'A ação de morar em Recife já terminou no passado (antes de se mudar em 1995), exigindo o <strong>Simple Past</strong> (<em>lived</em>).'
+      },
+      {
+        id: 39, block: 2, type: 'mcq', category: 'Present Perfect vs. Simple Past', officialNumber: 'QUESTÃO 39',
+        prompt: 'Choose the correct verb form to complete the sentence:\n"This semester, the students ________ three essays about environmental sustainability."',
+        options: ['have written', 'wrote', 'has written', 'write', 'are writing'],
+        correctIndex: 0,
+        explanationBody: '<em>This semester</em> indica um período de tempo que ainda está em andamento, pedindo o <strong>Present Perfect</strong> (<em>have written</em>).'
+      },
+      {
+        id: 40, block: 2, type: 'mcq', category: 'Present Perfect vs. Simple Past', officialNumber: 'QUESTÃO 40',
+        prompt: 'Choose the correct verb form to complete the sentence:\n"Last semester, the students ________ three essays about environmental sustainability."',
+        options: ['wrote', 'have written', 'has written', 'written', 'were written'],
+        correctIndex: 0,
+        explanationBody: '<em>Last semester</em> é um período passado já concluído, exigindo o <strong>Simple Past</strong> (<em>wrote</em>).'
+      },
+
+      // -----------------------------------------------------------------------
+      // BLOCO 4: READING COMPREHENSION (5 questões, padrão UNIT, El Niño no Nordeste)
+      // -----------------------------------------------------------------------
+      {
+        id: 41, block: 3, type: 'mcq', category: 'Reading Comprehension • Main Purpose', officialNumber: 'QUESTÃO 41', showText: true,
+        prompt: 'Considering the information presented across the three paragraphs, the main objective of the passage is to',
+        options: [
+          'analyze the climatic, socioeconomic, and environmental impacts of El Niño in northeastern Brazil, as well as regional adaptation efforts.',
+          'argue that hydroelectric dams on the São Francisco River are the primary cause of Pacific Ocean warming.',
+          'prove that meteorological models can already prevent El Niño episodes from affecting the Sertão.',
+          'claim that traditional local knowledge has become completely useless in modern climate science.',
+          'demonstrate that rain-fed agriculture has expanded rapidly during prolonged droughts in the Northeast.'
+        ],
+        correctIndex: 0,
+        explanationBody: 'Ao longo dos três parágrafos, o texto explica como o El Niño altera o regime de chuvas e gera escassez hídrica (1º parágrafo), descreve os impactos nos reservatórios e na Caatinga (2º parágrafo) e conclui com as iniciativas de adaptação e mitigação (3º parágrafo).'
+      },
+      {
+        id: 42, block: 3, type: 'mcq', category: 'Reading Comprehension • Paragraph 1', officialNumber: 'QUESTÃO 42', showText: true,
+        prompt: 'According to the first paragraph, why does El Niño create a socioeconomic crisis for rural communities in the Sertão?',
+        options: [
+          'Abnormal Pacific warming shifts atmospheric circulation, blocking humid air masses and causing prolonged droughts that ruin crops.',
+          'Excessive rainfall destroys desalination plants and forces farmers to abandon urban centers.',
+          'Subsistence farmers refuse to adopt emergency water supplies provided by the government.',
+          'Rising temperatures in the Atlantic Ocean eliminate all seasonal agricultural cycles permanently.',
+          'Meteorological agencies intentionally hide rainfall data from rural populations.'
+        ],
+        correctIndex: 0,
+        explanationBody: 'O 1º parágrafo afirma diretamente que, quando a temperatura da superfície do Pacífico sobe anormalmente, a circulação atmosférica muda e bloqueia massas de ar úmido, causando estiagens prolongadas, quebra de safras e êxodo rural.'
+      },
+      {
+        id: 43, block: 3, type: 'mcq', category: 'Reading Comprehension • Paragraph 2', officialNumber: 'QUESTÃO 43', showText: true,
+        prompt: 'Based on the second paragraph, intense El Niño events threaten both domestic water consumption and hydroelectric generation mainly because',
+        options: [
+          'major reservoirs such as the Sobradinho Dam suffer severe depletion levels combined with higher evaporation rates.',
+          'the São Francisco River permanently dries up before reaching the Caatinga biome.',
+          'native vegetation absorbs excessive amounts of groundwater during dry seasons.',
+          'energy infrastructure is designed exclusively for cold climates with frequent snow.',
+          'desertification eliminates the need for hydroelectric power in vulnerable zones.'
+        ],
+        correctIndex: 0,
+        explanationBody: 'O 2º parágrafo explica que grandes reservatórios, como a Barragem de Sobradinho, sofrem níveis de esgotamento (<em>depletion</em>) que comprometem o abastecimento doméstico e a geração hidrelétrica, agravados pela alta evaporação.'
+      },
+      {
+        id: 44, block: 3, type: 'mcq', category: 'Reading Comprehension • Paragraph 3', officialNumber: 'QUESTÃO 44', showText: true,
+        prompt: 'According to the third paragraph, which statement correctly reflects current adaptation strategies in northeastern Brazil?',
+        options: [
+          'Public initiatives have expanded cisterns, desalination plants, and drought-resistant crop research, supported by early-warning systems.',
+          'Authorities have remained passive because El Niño cannot be prevented by meteorological models.',
+          'Early-warning systems allow governments to completely stop rainfall deficits before they occur.',
+          'Modern climate science rejects traditional local knowledge in favor of imported European techniques.',
+          'Federal programs have eliminated all long-term damage caused by recurring droughts.'
+        ],
+        correctIndex: 0,
+        explanationBody: 'O 3º parágrafo destaca que as autoridades não ficaram passivas: expandiram cisternas, dessalinizadores e pesquisas com culturas resistentes à seca, além de sistemas de alerta precoce.'
+      },
+      {
+        id: 45, block: 3, type: 'mcq', category: 'Grammar in Context • Present Perfect', officialNumber: 'QUESTÃO 45', showText: true,
+        prompt: 'In the first paragraph, the verb phrase "have recorded" (in "As a result, meteorological agencies have recorded prolonged dry spells...") is used in the Present Perfect tense because it',
+        options: [
+          'describes repeated observations that began in the past and remain relevant to the present ongoing crisis.',
+          'refers to a single event that happened and ended at a specific date in the 19th century.',
+          'expresses a purely hypothetical action that might occur if El Niño disappears.',
+          'indicates a routine habit performed exclusively during the winter season.',
+          'functions as a passive voice structure showing that agencies were replaced by computers.'
+        ],
+        correctIndex: 0,
+        explanationBody: 'O <strong>Present Perfect</strong> (<em>have recorded</em>) é usado no texto porque se refere a registros repetidos ao longo das últimas décadas (<em>Over the past decades</em>) que têm impacto direto e contínuo na crise atual.'
+      },
+
+      // -----------------------------------------------------------------------
+      // BLOCO 5: DRAG & DROP — 7 PALAVRAS EM NEGRITO DO TEXTO -> DEFINIÇÕES
+      // -----------------------------------------------------------------------
+      {
+        id: 46, block: 4, type: 'dnd',
+        category: 'Interactive Vocabulary Matching • Bold Keywords',
+        officialNumber: 'QUESTÃO 46',
+        showText: true,
+        prompt: 'Drag and drop each of the 7 bold keywords from the El Niño text (or tap a word and then tap its target box) into its corresponding definition in English:',
+        items: [
+          {
+            id: 'scarcity',
+            word: 'scarcity',
+            definition: 'The state of being in very short supply; an insufficient amount of a vital resource.'
+          },
+          {
+            id: 'depletion',
+            word: 'depletion',
+            definition: 'A significant reduction in the number, quantity, or level of something stored, such as water.'
+          },
+          {
+            id: 'aggravates',
+            word: 'aggravates',
+            definition: 'Makes a problem, injury, or negative condition worse or more serious.'
+          },
+          {
+            id: 'resilience',
+            word: 'resilience',
+            definition: 'The capacity of an ecosystem or community to recover quickly from difficulties or stress.'
+          },
+          {
+            id: 'adaptation',
+            word: 'adaptation',
+            definition: 'The process of adjusting or modifying systems to survive new environmental conditions.'
+          },
+          {
+            id: 'severe',
+            word: 'severe',
+            definition: 'Very great, intense, or harsh, causing serious damage or hardship.'
+          },
+          {
+            id: 'mitigate',
+            word: 'mitigate',
+            definition: 'To make a negative impact less severe, serious, or painful.'
+          }
+        ],
+        explanationBody: '<strong>Gabarito Comentado (Bloco 5):</strong><br><br>• <strong>scarcity</strong> (<em>escassez</em>): Falta ou disponibilidade insuficiente de um recurso vital.<br>• <strong>depletion</strong> (<em>esgotamento / redução</em>): Redução drástica no volume de reservas (no texto: água nos reservatórios).<br>• <strong>aggravates</strong> (<em>agrava / piora</em>): Torna um problema ou condição negativa mais séria.<br>• <strong>resilience</strong> (<em>resiliência</em>): Capacidade de se recuperar de estresses ou adversidades.<br>• <strong>adaptation</strong> (<em>adaptação</em>): Processo de ajuste a novas condições climáticas.<br>• <strong>severe</strong> (<em>severo / grave</em>): Muito intenso ou rigoroso.<br>• <strong>mitigate</strong> (<em>mitigar / atenuar</em>): Reduzir a gravidade de um dano ou impacto negativo.'
+      }
+    ];
+
+    // =========================================================================
+    // ESTADO GLOBAL
+    // =========================================================================
+    let questionsData = [];
+    let currentView = 'welcome';
+    let currentQuestionIndex = 0;
+    let userAnswers = {};
+    let checkedQuestions = {};
+    let selectedWordForTap = null;
+    let shuffledWordsPool = [];
+    let scrambledPools = {}; // para unscramble
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Verifica se duas sequências são idênticas
+    function arraysEqual(a, b) {
+      if (a.length !== b.length) return false;
+      for (let i = 0; i < a.length; i++) {
+        if (a[i] !== b[i]) return false;
+      }
+      return true;
+    }
+
+    // Derangement / Embaralhamento garantido: nenhuma palavra fica na mesma posição da sua definição
+    function shuffleNoFixedPoints(arr) {
+      let copy = shuffleArray(arr);
+      let guard = 0;
+      while (copy.some((item, i) => item.id === arr[i].id) && guard < 100) {
+        copy = shuffleArray(arr);
+        guard++;
+      }
+      return copy;
+    }
+
+    // Embaralhamento para Unscramble: garante que a frase NUNCA fique pronta na ordem original
+    function shuffleUnscrambleGuaranteed(indexedWords, originalWords) {
+      let shuffled = shuffleArray(indexedWords);
+      let guard = 0;
+      while (
+        (arraysEqual(shuffled.map(w => w.text), originalWords) ||
+          shuffled.filter((w, i) => w.text === originalWords[i]).length > 2) &&
+        guard < 100
+      ) {
+        shuffled = shuffleArray(indexedWords);
+        guard++;
+      }
+      return shuffled;
+    }
+
+    function initData() {
+      let prevCorrectIdx = -1;
+      let prevPrevCorrectIdx = -1;
+
+      questionsData = rawQuestionsData.map((q, idx) => {
+        if (q.type === 'mcq') {
+          const indexedOpts = q.options.map((text, i) => ({
+            text,
+            isCorrect: i === q.correctIndex
+          }));
+
+          let shuffledOpts = shuffleArray(indexedOpts);
+          let newCorrectIdx = shuffledOpts.findIndex(o => o.isCorrect);
+
+          // Evita repetir a mesma letra correta consecutivamente e evita progressões lineares (ex.: A-B-C ou C-B-A)
+          let guard = 0;
+          while (
+            (newCorrectIdx === prevCorrectIdx ||
+              (prevPrevCorrectIdx !== -1 &&
+                prevCorrectIdx - prevPrevCorrectIdx === newCorrectIdx - prevCorrectIdx &&
+                Math.abs(newCorrectIdx - prevCorrectIdx) === 1)) &&
+            guard < 60
+          ) {
+            shuffledOpts = shuffleArray(indexedOpts);
+            newCorrectIdx = shuffledOpts.findIndex(o => o.isCorrect);
+            guard++;
+          }
+
+          prevPrevCorrectIdx = prevCorrectIdx;
+          prevCorrectIdx = newCorrectIdx;
+
+          return {
+            ...q,
+            options: shuffledOpts.map(o => o.text),
+            correctIndex: newCorrectIdx
+          };
+        } else if (q.type === 'dnd') {
+          return {
+            ...q,
+            items: shuffleArray(q.items)
+          };
+        } else if (q.type === 'unscramble') {
+          const indexedWords = q.words.map((w, wi) => ({ id: `${idx}-${wi}`, text: w }));
+          scrambledPools[idx] = shuffleUnscrambleGuaranteed(indexedWords, q.words);
+          return q;
+        }
+        return q;
+      });
+
+      // Garante que o banco de palavras do Bloco 5 (Drag & Drop) não fique na mesma sequência das definições
+      const dndQ = questionsData.find(q => q.type === 'dnd');
+      if (dndQ) {
+        shuffledWordsPool = shuffleNoFixedPoints(dndQ.items);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initData();
+      renderWelcomeScreen();
+    });
+
+    function startQuiz(startIdx = 0) {
+      currentView = 'quiz';
+      currentQuestionIndex = startIdx;
+      selectedWordForTap = null;
+      document.getElementById('top-nav-bar').classList.remove('hidden');
+      renderBlockTabs();
+      renderQuestionMenu();
+      renderCurrentQuestion();
+    }
+
+    function resetAllAndStart() {
+      userAnswers = {};
+      checkedQuestions = {};
+      selectedWordForTap = null;
+      initData();
+      startQuiz(0);
+    }
+
+    function goToMenu() {
+      currentView = 'welcome';
+      document.getElementById('top-nav-bar').classList.add('hidden');
+      renderWelcomeScreen();
+    }
+
+    // =========================================================================
+    // TELA 1: EXPLICAÇÃO DETALHADA (FORMATAÇÃO PERFEITA, SEM *PALAVRAS*)
+    // =========================================================================
+    function renderWelcomeScreen() {
+      const appContent = document.getElementById('app-content');
+      appContent.innerHTML = `
+        <div class="space-y-4 py-1 text-slate-200">
+          <div class="text-center space-y-1.5 border-b border-slate-700 pb-3">
+            <span class="inline-block bg-sky-900/60 text-sky-300 px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider border border-sky-500/50">
+              Guia de Revisão • Gramática & Leitura (Padrão UNIT)
+            </span>
+            <h1 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
+              Present Perfect vs. Simple Past
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-300 max-w-2xl mx-auto">
+              Revise a estrutura, os usos, as palavras-chave e os advérbios antes de iniciar os 5 blocos práticos de exercícios.
+            </p>
+          </div>
+
+          <!-- Comparação Direta -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-[13px] leading-relaxed">
+            <div class="bg-slate-800/80 border-2 border-sky-500/60 p-3.5 rounded-xl space-y-2">
+              <h2 class="text-sm sm:text-base font-bold text-sky-300">1. Present Perfect</h2>
+              <p><strong>Fórmula:</strong> <strong>have / has + Past Participle</strong> (ex.: <strong>have worked</strong>, <strong>has seen</strong>).</p>
+              <p><strong>Quando usar:</strong></p>
+              <ul class="list-disc pl-4 space-y-1 text-slate-300">
+                <li>Ações que começaram no passado e <strong>continuam no presente</strong>. Ex.: <strong class="text-white">She has lived in Aracaju since 2020.</strong></li>
+                <li>Ações passadas em <strong>tempo indeterminado</strong> com relevância hoje. Ex.: <strong class="text-white">I have lost my keys!</strong></li>
+                <li><strong>Experiências de vida</strong> (sem dizer quando). Ex.: <strong class="text-white">Have you ever visited the Sertão?</strong></li>
+                <li>Ações em um <strong>período ainda aberto</strong> (hoje, esta semana, este ano). Ex.: <strong class="text-white">We have studied a lot this week.</strong></li>
+              </ul>
+            </div>
+
+            <div class="bg-slate-800/80 border-2 border-amber-500/60 p-3.5 rounded-xl space-y-2">
+              <h2 class="text-sm sm:text-base font-bold text-amber-300">2. Simple Past</h2>
+              <p><strong>Fórmula:</strong> <strong>Verb + -ed</strong> (regulares) ou forma própria da 2ª coluna (irregulares). Auxiliar: <strong>did</strong>.</p>
+              <p><strong>Quando usar:</strong></p>
+              <ul class="list-disc pl-4 space-y-1 text-slate-300">
+                <li>Ações que <strong>começaram e terminaram</strong> em um momento definido no passado. Ex.: <strong class="text-white">She lived in Recife in 2018.</strong></li>
+                <li>Sequência de fatos concluídos. Ex.: <strong class="text-white">He arrived, opened the door, and sat down.</strong></li>
+                <li>Perguntas com <strong>When</strong> que pedem uma data exata. Ex.: <strong class="text-white">When did the drought start?</strong></li>
+              </ul>
+              <p class="pt-1 text-amber-200"><strong>Palavras-chave típicas:</strong> <strong>yesterday</strong>, <strong>last week / month / year</strong>, <strong>two days ago</strong>, <strong>in 2022</strong>.</p>
+            </div>
+          </div>
+
+          <!-- Advérbios do Present Perfect -->
+          <div class="bg-slate-900/90 border border-emerald-500/50 p-3.5 rounded-xl space-y-2 text-xs sm:text-[13px]">
+            <h2 class="text-sm sm:text-base font-bold text-emerald-300">3. Os 5 Advérbios Essenciais do Present Perfect</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-1">
+              <div class="bg-slate-800/70 p-2.5 rounded-lg border border-slate-700">
+                <span class="font-extrabold text-sky-300">JUST</span> <span class="text-slate-400">(acabou de)</span>
+                <p class="text-slate-300 mt-0.5">Ação muito recente, entre <em>have/has</em> e o particípio. Ex.: <strong class="text-white">I have just arrived.</strong></p>
+              </div>
+              <div class="bg-slate-800/70 p-2.5 rounded-lg border border-slate-700">
+                <span class="font-extrabold text-sky-300">ALREADY</span> <span class="text-slate-400">(já)</span>
+                <p class="text-slate-300 mt-0.5">Afirmativas: antes do esperado. Ex.: <strong class="text-white">She has already finished.</strong></p>
+              </div>
+              <div class="bg-slate-800/70 p-2.5 rounded-lg border border-slate-700">
+                <span class="font-extrabold text-sky-300">STILL</span> <span class="text-slate-400">(ainda não)</span>
+                <p class="text-slate-300 mt-0.5">Negativas: antes de <em>haven't/hasn't</em>. Ex.: <strong class="text-white">He still hasn't called.</strong></p>
+              </div>
+              <div class="bg-slate-800/70 p-2.5 rounded-lg border border-slate-700">
+                <span class="font-extrabold text-sky-300">YET</span> <span class="text-slate-400">(ainda / já)</span>
+                <p class="text-slate-300 mt-0.5">Final de negativas e perguntas. Ex.: <strong class="text-white">Have you eaten yet?</strong></p>
+              </div>
+              <div class="bg-slate-800/70 p-2.5 rounded-lg border border-slate-700">
+                <span class="font-extrabold text-sky-300">EVER</span> <span class="text-slate-400">(alguma vez)</span>
+                <p class="text-slate-300 mt-0.5">Perguntas de experiência de vida. Ex.: <strong class="text-white">Have you ever seen snow?</strong></p>
+              </div>
+              <div class="bg-slate-800/70 p-2.5 rounded-lg border border-slate-700">
+                <span class="font-extrabold text-amber-300">SINCE / FOR</span> <span class="text-slate-400">(desde / por)</span>
+                <p class="text-slate-300 mt-0.5"><strong>Since</strong> + ponto inicial (<strong>since 2019</strong>). <strong>For</strong> + duração (<strong>for 5 years</strong>).</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Estrutura dos Blocos -->
+          <div class="flex flex-wrap justify-center gap-2 pt-2">
+            ${blocksMeta.map(b => `
+              <button onclick="startQuiz(${b.range[0]})" class="bg-slate-800 hover:bg-slate-700 text-sky-200 border border-sky-500/50 text-[11px] font-bold px-3 py-1.5 rounded-full transition">
+                ${b.short}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="text-center pt-2">
+            <button onclick="startQuiz(0)" class="bg-gradient-to-r from-sky-500 to-sky-700 hover:from-sky-600 hover:to-sky-800 text-white border-2 border-white font-bold py-3 px-8 rounded-full text-sm transition shadow-xl uppercase tracking-wide">
+              Iniciar Revisão Completa (5 Blocos) →
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // NAVEGAÇÃO
+    // =========================================================================
+    function renderBlockTabs() {
+      const currentBlock = questionsData[currentQuestionIndex].block;
+      const tabsEl = document.getElementById('block-tabs');
+      tabsEl.innerHTML = blocksMeta.map(b => `
+        <button
+          onclick="startQuiz(${b.range[0]})"
+          class="px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-bold whitespace-nowrap border transition ${currentBlock === b.id ? 'bg-sky-600 text-white border-white' : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700'}">
+          ${b.short}
+        </button>
+      `).join('');
+
+      document.getElementById('block-indicator').textContent = blocksMeta[currentBlock].title;
+    }
+
+    function renderQuestionMenu() {
+      const currentBlock = questionsData[currentQuestionIndex].block;
+      const navMenu = document.getElementById('question-nav-menu');
+      navMenu.innerHTML = '';
+
+      const [startIdx, endIdx] = blocksMeta[currentBlock].range;
+      for (let idx = startIdx; idx <= endIdx; idx++) {
+        const q = questionsData[idx];
+        const btn = document.createElement('button');
+        btn.textContent = idx - startIdx + 1;
+
+        let btnClasses = "w-6 h-6 sm:w-7 sm:h-7 rounded-lg text-xs font-bold transition flex items-center justify-center border shrink-0 ";
+
+        const isAnswered = isQuestionAnswered(idx);
+        if (idx === currentQuestionIndex) {
+          btnClasses += "bg-sky-600 text-white border-white ring-2 ring-sky-400 ";
+        } else if (checkedQuestions[idx]) {
+          btnClasses += checkQuestionScore(idx) === 1
+            ? "bg-emerald-900/80 text-emerald-300 border-emerald-500 "
+            : "bg-red-900/80 text-red-300 border-red-500 ";
+        } else if (isAnswered) {
+          btnClasses += "bg-sky-900/80 text-sky-200 border-sky-400 ";
+        } else {
+          btnClasses += "bg-slate-800 text-slate-300 border-slate-600 hover:bg-slate-700 ";
+        }
+
+        btn.className = btnClasses;
+        btn.onclick = () => {
+          currentQuestionIndex = idx;
+          selectedWordForTap = null;
+          renderBlockTabs();
+          renderQuestionMenu();
+          renderCurrentQuestion();
+        };
+        navMenu.appendChild(btn);
+      }
+    }
+
+    function isQuestionAnswered(idx) {
+      const q = questionsData[idx];
+      if (q.type === 'mcq') return userAnswers[idx] !== undefined;
+      if (q.type === 'unscramble') return Array.isArray(userAnswers[idx]) && userAnswers[idx].length === q.words.length;
+      if (q.type === 'dnd') return userAnswers[idx] && Object.keys(userAnswers[idx]).length === q.items.length;
+      return false;
+    }
+
+    function checkQuestionScore(idx) {
+      const q = questionsData[idx];
+      if (q.type === 'mcq') return userAnswers[idx] === q.correctIndex ? 1 : 0;
+      if (q.type === 'unscramble') {
+        const chosenIds = userAnswers[idx] || [];
+        const pool = scrambledPools[idx];
+        const sentence = chosenIds.map(id => pool.find(w => w.id === id)?.text).join(' ');
+        return sentence === q.words.join(' ') ? 1 : 0;
+      }
+      if (q.type === 'dnd') {
+        const mapping = userAnswers[idx] || {};
+        let hits = 0;
+        q.items.forEach(item => { if (mapping[item.id] === item.id) hits++; });
+        return hits / q.items.length;
+      }
+      return 0;
+    }
+
+    // =========================================================================
+    // RENDERIZAÇÃO DA QUESTÃO ATUAL
+    // =========================================================================
+    function renderCurrentQuestion() {
+      const q = questionsData[currentQuestionIndex];
+      const isChecked = checkedQuestions[currentQuestionIndex] || false;
+      const appContent = document.getElementById('app-content');
+      const optionLabels = ['A', 'B', 'C', 'D', 'E'];
+
+      let html = `
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-2">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase text-sky-400 tracking-wider">${q.category}</span>
+              <h2 class="text-sm sm:text-base font-bold text-white">${q.officialNumber} (${currentQuestionIndex + 1} de ${questionsData.length})</h2>
+            </div>
+            ${q.showText ? `
+              <button onclick="toggleBaseText()" class="text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-500/60 px-3 py-1 rounded-full transition">
+                📖 Mostrar / Ocultar Texto Base
+              </button>
+            ` : ''}
+          </div>
+      `;
+
+      if (q.showText) {
+        html += `
+          <div id="base-text-box" class="bg-slate-900/80 border-l-4 border-sky-500 p-3.5 rounded-r-xl text-xs sm:text-[13px] text-slate-200 leading-relaxed shadow-inner">
+            ${baseTextHTML}
+          </div>
+        `;
+      }
+
+      if (q.type === 'unscramble') {
+        const chosenIds = userAnswers[currentQuestionIndex] || [];
+        const pool = scrambledPools[currentQuestionIndex];
+        const available = pool.filter(w => !chosenIds.includes(w.id));
+
+        html += `
+          <p class="text-xs sm:text-sm font-bold text-white pt-1">
+            Click the word buttons below in the correct order to form a grammatically accurate sentence. Click any placed word to remove it:
+          </p>
+
+          <!-- Área de Construção da Frase -->
+          <div class="bg-slate-900/90 border-2 ${isChecked ? (checkQuestionScore(currentQuestionIndex) === 1 ? 'border-emerald-500' : 'border-red-500') : 'border-sky-500/70'} rounded-xl p-3 min-h-[68px] flex flex-wrap gap-2 items-center">
+            ${chosenIds.length > 0 ? chosenIds.map(id => {
+              const wordObj = pool.find(w => w.id === id);
+              return `
+                <button
+                  onclick="removeUnscrambleWord('${id}')"
+                  ${isChecked ? 'disabled' : ''}
+                  class="word-chip px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold border shadow flex items-center gap-1 ${isChecked ? 'bg-slate-700 text-white border-slate-500' : 'bg-sky-600 hover:bg-red-600 text-white border-sky-300'}">
+                  <span>${wordObj.text}</span>
+                  ${!isChecked ? '<span class="text-[10px] opacity-80">✕</span>' : ''}
+                </button>
+              `;
+            }).join('') : `<span class="text-xs text-slate-400 italic">Click the words below to build your sentence here...</span>`}
+          </div>
+
+          <!-- Banco de Palavras Embaralhadas -->
+          <div class="bg-slate-800/70 border border-slate-700 rounded-xl p-3 flex flex-wrap gap-2 items-center">
+            ${available.length > 0 ? available.map(w => `
+              <button
+                onclick="addUnscrambleWord('${w.id}')"
+                ${isChecked ? 'disabled' : ''}
+                class="word-chip px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-700 hover:bg-sky-600 text-white border border-slate-500 shadow">
+                ${w.text}
+              </button>
+            `).join('') : `<span class="text-xs text-emerald-300 font-semibold">All words placed! Click "Confirmar" to check your sentence.</span>`}
+          </div>
+
+          ${!isChecked && chosenIds.length > 0 ? `
+            <div>
+              <button onclick="clearUnscramble()" class="text-[11px] text-amber-300 hover:text-amber-200 underline font-semibold">
+                Limpar frase
+              </button>
+            </div>
+          ` : ''}
+        `;
+      } else if (q.type === 'mcq') {
+        const selectedOption = userAnswers[currentQuestionIndex];
+        html += `<p class="text-xs sm:text-sm font-bold text-white whitespace-pre-line pt-1">${q.prompt}</p>`;
+        html += `<div class="space-y-2.5 pt-1">`;
+        q.options.forEach((optText, optIdx) => {
+          let labelColor = "bg-slate-700 text-slate-200";
+          let cardStyle = "border-slate-700 hover:border-sky-400 bg-slate-800/70 hover:bg-slate-700/80";
+
+          if (selectedOption === optIdx) {
+            labelColor = "bg-sky-500 text-white";
+            cardStyle = "border-sky-400 bg-sky-700/60 ring-1 ring-sky-400";
+          }
+
+          if (isChecked) {
+            if (optIdx === q.correctIndex) {
+              labelColor = "bg-emerald-500 text-white";
+              cardStyle = "border-emerald-500 bg-emerald-900/80 ring-1 ring-emerald-400 font-medium";
+            } else if (selectedOption === optIdx && optIdx !== q.correctIndex) {
+              labelColor = "bg-red-500 text-white";
+              cardStyle = "border-red-500 bg-red-900/80";
+            } else {
+              cardStyle = "border-slate-700 opacity-50 bg-slate-800/50";
+            }
+          }
+
+          html += `
+            <button
+              onclick="selectOption(${optIdx})"
+              ${isChecked ? 'disabled' : ''}
+              class="w-full text-left p-3 rounded-xl border-2 transition flex items-start gap-3 shadow-sm ${cardStyle}">
+              <span class="w-6 h-6 rounded-md font-bold text-xs flex items-center justify-center shrink-0 ${labelColor}">
+                ${optionLabels[optIdx]}
+              </span>
+              <span class="text-xs sm:text-sm text-slate-100 pt-0.5 leading-snug">
+                ${optText}
+              </span>
+            </button>
+          `;
+        });
+        html += `</div>`;
+      } else if (q.type === 'dnd') {
+        const currentMapping = userAnswers[currentQuestionIndex] || {};
+        const placedWordIds = Object.values(currentMapping);
+        const availableWords = shuffledWordsPool.filter(item => !placedWordIds.includes(item.id));
+
+        html += `
+          <p class="text-xs sm:text-sm font-bold text-white pt-1">${q.prompt}</p>
+          <div class="space-y-3 pt-1">
+            <div class="bg-slate-900/90 border border-sky-500/50 rounded-xl p-3">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-bold uppercase text-sky-300">Word Bank (Drag or Tap to Select):</span>
+                ${!isChecked && placedWordIds.length > 0 ? `
+                  <button onclick="resetDnD()" class="text-[11px] text-amber-300 hover:text-amber-200 underline font-semibold">
+                    Clear matches
+                  </button>
+                ` : ''}
+              </div>
+              <div ondragover="allowDrop(event)" ondrop="dropToBank(event)" class="flex flex-wrap gap-2 min-h-[42px] items-center">
+                ${availableWords.length > 0 ? availableWords.map(item => `
+                  <div
+                    draggable="${!isChecked}"
+                    ondragstart="dragStart(event, '${item.id}')"
+                    onclick="handleWordTap('${item.id}')"
+                    class="draggable-word px-3 py-1.5 rounded-lg font-bold text-xs sm:text-sm border-2 shadow ${selectedWordForTap === item.id ? 'bg-amber-500 text-slate-950 border-white ring-2 ring-amber-300' : 'bg-sky-600 hover:bg-sky-500 text-white border-sky-300'}">
+                    ${item.word}
+                  </div>
+                `).join('') : `<span class="text-xs text-slate-400 italic">All 7 words have been placed below. Click "Confirmar" to check.</span>`}
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              ${q.items.map((defItem, i) => {
+                const assignedWordId = currentMapping[defItem.id];
+                const assignedObj = q.items.find(x => x.id === assignedWordId);
+
+                let zoneBorder = "border-slate-600 bg-slate-800/70";
+                let badgeStyle = "bg-sky-700 text-white border-sky-400";
+
+                if (isChecked) {
+                  if (assignedWordId === defItem.id) {
+                    zoneBorder = "border-emerald-500 bg-emerald-950/60";
+                    badgeStyle = "bg-emerald-600 text-white border-emerald-300";
+                  } else {
+                    zoneBorder = "border-red-500 bg-red-950/60";
+                    badgeStyle = "bg-red-600 text-white border-red-300";
+                  }
+                }
+
+                return `
+                  <div
+                    ondragover="allowDrop(event)"
+                    ondragleave="dragLeave(event)"
+                    ondrop="dropToDefinition(event, '${defItem.id}')"
+                    onclick="handleZoneTap('${defItem.id}')"
+                    class="drop-zone p-2.5 sm:p-3 rounded-xl border-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${zoneBorder}">
+                    <div class="text-xs sm:text-sm text-slate-100 leading-snug flex-1">
+                      <span class="font-extrabold text-sky-400 mr-1">${i + 1}.</span> ${defItem.definition}
+                    </div>
+                    <div class="shrink-0 flex items-center gap-2">
+                      ${assignedObj ? `
+                        <div
+                          draggable="${!isChecked}"
+                          ondragstart="dragStart(event, '${assignedObj.id}')"
+                          onclick="event.stopPropagation(); ${!isChecked ? `removeWordFromZone('${defItem.id}')` : ''}"
+                          class="draggable-word px-3 py-1 rounded-lg font-bold text-xs border-2 shadow flex items-center gap-1.5 ${badgeStyle}">
+                          <span>${assignedObj.word}</span>
+                          ${!isChecked ? '<span class="text-[10px] opacity-80">✕</span>' : (assignedWordId === defItem.id ? '<span>✓</span>' : '<span>✗</span>')}
+                        </div>
+                      ` : `
+                        <div class="px-3 py-1 rounded-lg border border-dashed border-slate-500 text-[11px] text-slate-400 italic">
+                          Drop word here
+                        </div>
+                      `}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // FEEDBACK EM PORTUGUÊS
+      if (isChecked) {
+        const score = checkQuestionScore(currentQuestionIndex);
+        const isFullHit = score === 1;
+
+        if (q.type === 'mcq' && isFullHit) {
+          // Conforme solicitado: se correta, destaca o botão em verde e escreve apenas "Resposta correta" abaixo
+          html += `
+            <div class="mt-3 p-3 rounded-xl border-2 bg-emerald-950/90 border-emerald-500 text-emerald-100 shadow-md flex items-center gap-2">
+              <span class="text-base">✅</span>
+              <span class="font-bold text-xs sm:text-sm uppercase">Resposta correta!</span>
+            </div>
+          `;
+        } else {
+          html += `
+            <div class="mt-3 p-3.5 sm:p-4 rounded-xl border-2 ${isFullHit ? 'bg-emerald-950/90 border-emerald-500 text-emerald-100' : 'bg-red-950/90 border-red-500 text-red-100'} shadow-md">
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="text-base">${isFullHit ? '✅' : '⚠️'}</span>
+                <h3 class="font-bold text-xs sm:text-sm uppercase">
+                  ${q.type === 'dnd'
+                    ? `Resultado: ${Math.round(score * 7)} de 7 acertos!`
+                    : (isFullHit ? 'Resposta correta!' : 'Resposta incorreta!')}
+                </h3>
+              </div>
+              <div class="text-xs sm:text-sm leading-relaxed border-t border-white/15 pt-2">
+                ${q.type === 'mcq' ? `A alternativa correta é a <strong>${optionLabels[q.correctIndex]}</strong>.<br><br>` : ''}${q.explanationBody}
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      const canVerify = !isChecked && isQuestionAnswered(currentQuestionIndex);
+
+      html += `
+        <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-700 mt-4">
+          <button
+            onclick="prevQuestion()"
+            ${currentQuestionIndex === 0 ? 'disabled' : ''}
+            class="bg-slate-700 hover:bg-slate-600 disabled:opacity-40 text-white border border-slate-500 font-bold py-2 px-4 rounded-full text-xs transition shadow">
+            ◄ Anterior
+          </button>
+
+          <button
+            onclick="checkAnswer()"
+            ${!canVerify ? 'disabled' : ''}
+            class="bg-gradient-to-r from-sky-500 to-sky-700 hover:from-sky-600 hover:to-sky-800 disabled:opacity-40 text-white border-2 border-white font-bold py-2 px-6 rounded-full text-xs transition shadow-lg uppercase">
+            Confirmar
+          </button>
+
+          ${currentQuestionIndex < questionsData.length - 1 ? `
+            <button
+              onclick="nextQuestion()"
+              class="bg-slate-700 hover:bg-slate-600 text-white border border-slate-500 font-bold py-2 px-4 rounded-full text-xs transition shadow">
+              Próxima ►
+            </button>
+          ` : `
+            <button
+              onclick="showResultsSummary()"
+              class="bg-emerald-600 hover:bg-emerald-700 text-white border-2 border-white font-bold py-2 px-4 rounded-full text-xs transition shadow uppercase">
+              Finalizar
+            </button>
+          `}
+        </div>
+      `;
+
+      appContent.innerHTML = html;
+    }
+
+    function toggleBaseText() {
+      const box = document.getElementById('base-text-box');
+      if (box) box.classList.toggle('hidden');
+    }
+
+    // Handlers Unscramble
+    function addUnscrambleWord(wordId) {
+      if (checkedQuestions[currentQuestionIndex]) return;
+      const arr = [...(userAnswers[currentQuestionIndex] || [])];
+      if (!arr.includes(wordId)) {
+        arr.push(wordId);
+        userAnswers[currentQuestionIndex] = arr;
+        renderQuestionMenu();
+        renderCurrentQuestion();
+      }
+    }
+
+    function removeUnscrambleWord(wordId) {
+      if (checkedQuestions[currentQuestionIndex]) return;
+      const arr = [...(userAnswers[currentQuestionIndex] || [])].filter(id => id !== wordId);
+      userAnswers[currentQuestionIndex] = arr;
+      renderQuestionMenu();
+      renderCurrentQuestion();
+    }
+
+    function clearUnscramble() {
+      if (checkedQuestions[currentQuestionIndex]) return;
+      userAnswers[currentQuestionIndex] = [];
+      renderQuestionMenu();
+      renderCurrentQuestion();
+    }
+
+    // Handlers MCQ
+    function selectOption(optIdx) {
+      if (checkedQuestions[currentQuestionIndex]) return;
+      userAnswers[currentQuestionIndex] = optIdx;
+      renderQuestionMenu();
+      renderCurrentQuestion();
+    }
+
+    // Handlers Drag & Drop
+    function dragStart(ev, wordId) {
+      if (checkedQuestions[currentQuestionIndex]) return;
+      ev.dataTransfer.setData('text/plain', wordId);
+    }
+    function allowDrop(ev) {
+      if (checkedQuestions[currentQuestionIndex]) return;
+      ev.preventDefault();
+      if (ev.currentTarget.classList.contains('drop-zone')) ev.currentTarget.classList.add('drag-over');
+    }
+    function dragLeave(ev) {
+      if (ev.currentTarget.classList.contains('drop-zone')) ev.currentTarget.classList.remove('drag-over');
+    }
+    function dropToDefinition(ev, targetDefId) {
+      ev.preventDefault();
+      ev.currentTarget.classList.remove('drag-over');
+      if (checkedQuestions[currentQuestionIndex]) return;
+      const wordId = ev.dataTransfer.getData('text/plain');
+      if (wordId) assignWordToDefinition(wordId, targetDefId);
+    }
+    function dropToBank(ev) {
+      ev.preventDefault();
+      if (checkedQuestions[currentQuestionIndex]) return;
+      const wordId = ev.dataTransfer.getData('text/plain');
+      if (!wordId) return;
+      const mapping = { ...(userAnswers[currentQuestionIndex] || {}) };
+      for (const k in mapping) { if (mapping[k] === wordId) delete mapping[k]; }
+      userAnswers[currentQuestionIndex] = mapping;
+      selectedWordForTap = null;
+      renderQuestionMenu();
+      renderCurrentQuestion();
+    }
+    function assignWordToDefinition(wordId, targetDefId) {
+      const mapping = { ...(userAnswers[currentQuestionIndex] || {}) };
+      for (const k in mapping) { if (mapping[k] === wordId) delete mapping[k]; }
+      mapping[targetDefId] = wordId;
+      userAnswers[currentQuestionIndex] = mapping;
+      selectedWordForTap = null;
+      renderQuestionMenu();
+      renderCurrentQuestion();
+    }
+    function handleWordTap(wordId) {
+      if (checkedQuestions[currentQuestionIndex]) return;
+      selectedWordForTap = (selectedWordForTap === wordId) ? null : wordId;
+      renderCurrentQuestion();
+    }
+    function handleZoneTap(targetDefId) {
+      if (checkedQuestions[currentQuestionIndex]) return;
+      if (selectedWordForTap) assignWordToDefinition(selectedWordForTap, targetDefId);
+    }
+    function removeWordFromZone(defId) {
+      if (checkedQuestions[currentQuestionIndex]) return;
+      const mapping = { ...(userAnswers[currentQuestionIndex] || {}) };
+      delete mapping[defId];
+      userAnswers[currentQuestionIndex] = mapping;
+      renderQuestionMenu();
+      renderCurrentQuestion();
+    }
+    function resetDnD() {
+      if (checkedQuestions[currentQuestionIndex]) return;
+      userAnswers[currentQuestionIndex] = {};
+      selectedWordForTap = null;
+      renderQuestionMenu();
+      renderCurrentQuestion();
+    }
+
+    function checkAnswer() {
+      if (!isQuestionAnswered(currentQuestionIndex)) return;
+      checkedQuestions[currentQuestionIndex] = true;
+      selectedWordForTap = null;
+      renderQuestionMenu();
+      renderCurrentQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        selectedWordForTap = null;
+        renderBlockTabs();
+        renderQuestionMenu();
+        renderCurrentQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIndex < questionsData.length - 1) {
+        currentQuestionIndex++;
+        selectedWordForTap = null;
+        renderBlockTabs();
+        renderQuestionMenu();
+        renderCurrentQuestion();
+      }
+    }
+
+    // =========================================================================
+    // RELATÓRIO FINAL
+    // =========================================================================
+    function showResultsSummary() {
+      let totalPoints = 0;
+      questionsData.forEach((_, idx) => { totalPoints += checkQuestionScore(idx); });
+      const totalQuestions = questionsData.length;
+      const percentage = ((totalPoints / totalQuestions) * 100).toFixed(1);
+      const scoreOutOfTen = ((totalPoints / totalQuestions) * 10).toFixed(1);
+
+      const blockRows = blocksMeta.map(b => {
+        let bScore = 0;
+        const count = b.range[1] - b.range[0] + 1;
+        for (let i = b.range[0]; i <= b.range[1]; i++) bScore += checkQuestionScore(i);
+        return `
+          <div class="p-2.5 rounded-xl border border-slate-700 bg-slate-800/70 flex items-center justify-between text-xs">
+            <span class="font-bold text-white">${b.title}</span>
+            <span class="font-extrabold text-sky-300">${bScore.toFixed(1)} / ${count}</span>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('app-content').innerHTML = `
+        <div class="space-y-4 text-center py-2">
+          <div class="bg-slate-800/80 border border-sky-500/50 rounded-2xl p-3">
+            <span class="text-[10px] font-extrabold uppercase text-sky-400 tracking-wider">Present Perfect vs. Simple Past • Padrão UNIT</span>
+            <h2 class="text-base sm:text-lg font-bold text-white mt-0.5">Relatório de Desempenho</h2>
+          </div>
+
+          <div class="bg-slate-900/90 text-white rounded-2xl p-4 shadow-xl border-2 border-sky-500">
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Sua Nota Final</span>
+            <div class="text-3xl sm:text-4xl font-black text-sky-400 my-1">${scoreOutOfTen} <span class="text-base text-slate-400 font-normal">/ 10.0</span></div>
+            <p class="text-xs text-slate-300">Aproveitamento Global: <strong class="text-white">${percentage}%</strong> (${totalPoints.toFixed(1)} de ${totalQuestions} pontos)</p>
+          </div>
+
+          <div class="text-left space-y-2 pt-1">
+            <h3 class="font-bold text-xs sm:text-sm text-white uppercase border-b border-slate-700 pb-1">Desempenho por Bloco</h3>
+            ${blockRows}
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-3 border-t border-slate-700">
+            <button onclick="resetAllAndStart()" class="w-full sm:w-auto bg-gradient-to-r from-sky-500 to-sky-700 hover:from-sky-600 hover:to-sky-800 text-white border-2 border-white font-bold py-2 px-5 rounded-full text-xs transition shadow">
+              🔄 Refazer Tudo (Embaralhado)
+            </button>
+            <button onclick="goToMenu()" class="w-full sm:w-auto bg-slate-700 hover:bg-slate-600 text-white border border-slate-500 font-bold py-2 px-5 rounded-full text-xs transition shadow">
+              🏠 Voltar à Explicação
+            </button>
+          </div>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
